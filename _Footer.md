@@ -1,1 +1,1 @@
-copyright ©️ 2017 Megvii Inc. · [Face++|Megvii](https://www.faceplusplus.com/) · [Megvii](https://megvii.com/)
+copyright ©️ 2017 Megvii Inc. · [Face++ | Megvii](https://www.faceplusplus.com/) · [Megvii](https://megvii.com/)

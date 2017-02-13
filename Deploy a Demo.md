@@ -1,64 +1,71 @@
-本页教程只适合使用 Android Studio 的开发者，如果您是使用 Eclipse 开发的，请移步至 [运行一个 Demo (Eclipse)](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA-Demo(Eclipse))。
+This tutorial is for developers using Android Studio. Please refer to [Deploy a Demo (Eclipse)](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA-Demo(Eclipse)) if you are using Eclipse.
 
-1. 下载 Demo 源码
+1. Download Demo Source Code
 ---
-
-如果你还没有下载过源码，可以运行以下命令下载 Demo 源码。
 
 ```shell
 git clone https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK.git
 ```
 
-2. 添加人脸 SDK 的 aar 包
+2. Import Face SDK aar File
 ---
 
-* 打开 Android Studio，选择 Open an existing Android Studio project，打开 `FaceppDemo` 目录；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_024.png)
+* Open Android Studiot, choose `Open an existing Android Studio project`, open `FaceppDemo` folder;
 
-* 在等待一小会儿之后， Android Studio 就成功打开了这个项目，这个时候会提示找不到 aar 包，你需要按照后续步骤导入 aar 包；
+![Face++ project configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_024.png)
 
-* 将已经[打包好的人脸 SDK 的 aar 包](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8) 拷贝到 `FaceppDemo/FaceppDemoUI/libs` 目录下；(_注：在官网下载的 SDK 包中也包含了已经编译好的**人脸 SDK 的 aar 包**，你也可以选择直接使_)
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_025.png)
+* Android Studio will then prompt that cannot find aar file, so the next step will be importing aar file;
 
-* 将 model（算法模型）拷贝到 `FaceppDemo/FaceppDemoUI/src/main/res/raw` 目录下；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_026.png)
+* Copy the [compiled Face SDK aar file](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8) to `FaceppDemo/FaceppDemoUI/libs` folder: (The SDK downloaded from Face++ website contains compiled **Face SDK aar file**, which you can directly use)
 
-3. 配置授权管理
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_025.png)
+
+* Copy algorithm model to `FaceppDemo/FaceppDemoUI/src/main/res/raw` folder.
+
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_026.png)
+
+3. Set License Configuration
 ---
 
-* 添加授权管理 SDK
+* Add Online Licensing Manager SDK
 
-    * 【对于联网授权的 SDK】将编译打包好的[联网授权管理 SDK](https://github.com/FacePlusPlus/MegviiLicMgr-Android-SDK)的 aar 包拷贝到 `FaceppDemo/FaceppDemoUI/libs` 目录下；(_注：在官网下载的 SDK 包中也包含了已经编译好的**联网授权管理的 aar 包**，你也可以选择直接使_)
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_033.png)
+    * [Online Licensing version SDK] Copy compiled [Online Licensing Manager SDK](https://github.com/FacePlusPlus/MegviiLicMgr-Android-SDK) aar file to `FaceppDemo/FaceppDemoUI/libs` folder: (The SDK downloaded from Face++ website contains compiled **Online Licensing Manager SDK aar file**, which you can directly use)
 
-    * 【对于非联网授权的 SDK】 将`FaceppDemo/build.gradle` 下导入联网授权 SDK 的代码注释掉；将 `FaceppDemo/app/src/main/java/com/facepp/demo/LoadingActivity.java` 代码中 `void network()` 函数 `if` 语句块后面的代码也都注释掉；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_032.png)
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_027.png)
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_033.png)
 
-* 添加 API_KEY 和 API_SECRET
+    * [Offline Licensing version SDK] Comment out the code about importing LicMgr SDK in `FaceppDemo/build.gradle`; And in `FaceppDemo/app/src/main/java/com/facepp/demo/LoadingActivity.java`, comment out the code after `if` block in `void network()` function;
 
-    * 【对于联网授权的 SDK】 需要将 api_key 和 api_secret 填写到 `FaceppDemo/FaceppDemoUI/src/main/java/com/facepp/library/util/Util.java` 中（api_key 和 api_secret 是 Face++ 云服务的服务使用凭证，可以在 [Face++ 网站的控制台](https://console.faceplusplus.com.cn/dashboard)中申请获得，你也可以[查看教程](https://console.faceplusplus.com.cn/documents/5671789)学习如何申请 api_key 和 api_secret）；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_030.png)
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_032.png)
 
-    * 【对于非联网授权的 SDK】将 `FaceppDemo/FaceppDemoUI/src/main/java/com/facepp/library/util/Util.java` 中的 API_KEY 和 API_SECRET 赋值为空字符串 `""`；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_031.png)
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_027.png)
 
-4. 配置 Bundle ID（ApplicationID）
+* Add API_KEY and API_SECRET
+
+    * [Online Licensing version SDK] Add your api_key and api_secret into `FaceppDemo/FaceppDemoUI/src/main/java/com/facepp/library/util/Util.java` (api_key and api_secret are credentials to use Face++ cloud services, which can be accessed in [Face++ Console](https://console.faceplusplus.com/dashboard); Check the [tutorial](https://console.faceplusplus.com/documents/5671789) to learn about how to get api_key and api_secret);
+
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_030.png)
+
+    * [Offline Licensing version SDK] Assign null value `""` to API_KEY and API_SECRET in `FaceppDemo/FaceppDemoUI/src/main/java/com/facepp/library/util/Util.java`;
+
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_031.png)
+
+4. Set Bundle ID (ApplicationID)
 ---
 
-* 将项目中的 bundle-id，修改为与你在官网上设置的相同。如果你不会在官网上配置 bundle-id，可以[查看教程](https://console.faceplusplus.com.cn/documents/5671789)。
+* Set the bundle-id in this project as the one you submit in Face++ Console. For how to set bundle-id in Face++ Console, check the [tutorial](https://console.faceplusplus.com/documents/5671789);
 
-* 将 `FaceppDemo/app/build.gradle(Module.app)` 中的 `appliactionId` 字段修改为对应的 bundle-id，后同步 gradle 配置即可；
-<br>![Face++ 项目配置](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_028.png)
+* Set `appliactionId` in `FaceppDemo/app/build.gradle(Module.app)` as corresponding bundle-id, then sync gradle configurations;
 
-5. 运行 Demo
+![Face++ configure](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_028.png)
+
+5. Run Demo App
 ---
 
-将设备接到电脑上后，点击运行按钮，即可看到真机运行效果了。
+Connect your device with computer, click run button, you will then be able to run demo app on your device.
 
-![Face++ Demo 运行](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_029.png)
+![Face++ Demo run](https://github.com/FacePlusPlus/Document-Resource/raw/master/MegviiFacepp/img/img_029.png)
 
-6. 下一步
+6. Next Step
 ---
 
-恭喜你已经完成了入门教程，接下来你可以进一步学习 [Face++ Android SDK 的 API](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/Facepp-Android-API) 接口，更好的使用我们提供的人脸算法来进行开发，为你的 APP 添加智能的 AI。
+Congratulations! You've finished this tutorial. You can refer to [Face++ Android SDK API](https://github.com/FacePlusPlus/MegviiFacepp-Android-SDK/wiki/Facepp-Android-API), to learn more about how to use Face++ algorithms to power your applications.
